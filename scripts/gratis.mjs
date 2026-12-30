@@ -47,6 +47,7 @@ const disponible = (v) => {
 };
 
 const hallado = {};
+const revisadas = [];
 const sinSerie = [];
 for (const [handle, canal] of CANALES) {
   const c = (await yt('channels', { part: 'id', forHandle: handle })).items?.[0];
@@ -55,6 +56,7 @@ for (const [handle, canal] of CANALES) {
   console.log(canal, 'listas:', listas.length);
   for (const l of listas) {
     const titulo = l.snippet.title;
+    revisadas.push(`${canal}\t${l.contentDetails.itemCount}\t${l.id}\t${titulo}`);
     if (l.contentDetails.itemCount < 4 || /highlight|preview|teaser|clip|recap|ost|making|behind|interview|shorts|예고|하이라이트|모음/i.test(titulo)) continue;
     const s = buscarSerie(titulo);
     if (!s) { if (/full episode|전편|다시보기/i.test(titulo)) sinSerie.push(`${canal}: ${titulo}`); continue; }
@@ -74,6 +76,7 @@ for (const [handle, canal] of CANALES) {
     if (!hallado[s.id] || hallado[s.id].videos.length < unicos.length) hallado[s.id] = { canal, lista: l.id, videos: unicos };
   }
 }
+fs.writeFileSync('data/gratis-listas.txt', revisadas.join('\n'));
 fs.writeFileSync('data/gratis.json', JSON.stringify(hallado));
 console.log('Series con capítulos gratis:', Object.keys(hallado).length);
 for (const [id, g] of Object.entries(hallado)) console.log(' ', catalogo.find((s) => s.id === Number(id)).titulo, '·', g.canal, '·', g.videos.length);
