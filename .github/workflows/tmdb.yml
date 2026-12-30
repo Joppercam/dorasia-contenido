@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['data/importar.txt', 'data/pedidas.txt']
+    paths: ['data/importar.txt', 'data/pedidas.txt', 'scripts/gratis.mjs']
 permissions:
   contents: write
 concurrency: tmdb
@@ -22,6 +22,10 @@ jobs:
           node scripts/tmdb.mjs
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+      - run: node scripts/gratis.mjs
+        continue-on-error: true
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       - run: |
           git config user.name "Catálogo Dorasia"
           git config user.email "noreply@dorasia.cl"
