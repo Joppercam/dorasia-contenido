@@ -62,15 +62,19 @@ for (const [handle, canal] of CANALES) {
     if (!s) { if (/full episode|전편|다시보기/i.test(titulo)) sinSerie.push(`${canal}: ${titulo}`); continue; }
     const ids = (await todo('playlistItems', { part: 'contentDetails', playlistId: l.id })).map((i) => i.contentDetails.videoId);
     const videos = [];
+    const d = { total: ids.length, visibles: 0, bloqueados: 0, sinInsertar: 0, cortos: 0, sinNumero: 0, ejemplo: '' };
     for (let i = 0; i < ids.length; i += 50) {
       const r = await yt('videos', { part: 'snippet,contentDetails,status', id: ids.slice(i, i + 50).join(',') });
       for (const v of r.items || []) {
         const n = numero(v.snippet.title), m = minutos(v.contentDetails.duration);
+        d.visibles++; d.ejemplo ||= `${m} min "${v.snippet.title}"`;
+        if (!n) d.sinNumero++; else if (m < 25) d.cortos++; else if (!v.status?.embeddable) d.sinInsertar++; else if (!disponible(v)) d.bloqueados++;
         // Un capítulo completo dura al menos 25 minutos y es del canal oficial.
         if (v.snippet.channelId === c.id && n && m >= 25 && disponible(v)) videos.push({ id: v.id, n, minutos: m });
       }
     }
     const unicos = [...new Map(videos.map((v) => [v.n, v])).values()].sort((a, b) => a.n - b.n);
+    console.log('DIAG', s.titulo, '|', canal, '|', titulo, '|', unicos.length, 'buenos', JSON.stringify(d));
     // Debe estar el primer capítulo y al menos la mitad de la serie.
     if (unicos.length < 4 || unicos[0].n !== 1 || unicos.length < (s.episodios || 8) / 2) continue;
     if (!hallado[s.id] || hallado[s.id].videos.length < unicos.length) hallado[s.id] = { canal, lista: l.id, videos: unicos };
