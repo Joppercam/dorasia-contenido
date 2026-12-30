@@ -1,0 +1,30 @@
+name: Actualizar catálogo desde TMDB
+on:
+  schedule:
+    - cron: '23 9 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['data/importar.txt', 'data/pedidas.txt']
+permissions:
+  contents: write
+concurrency: tmdb
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: |
+          if [ "$(date -u +%u)" = "7" ]; then export TODO=1; fi
+          node scripts/tmdb.mjs
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+      - run: |
+          git config user.name "Catálogo Dorasia"
+          git config user.email "noreply@dorasia.cl"
+          git add data
+          git diff --cached --quiet || git commit -m "Catálogo actualizado desde TMDB"
+          git pull --rebase origin main && git push origin HEAD:main
