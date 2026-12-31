@@ -142,6 +142,29 @@ for (let pagina = 1; pagina <= 3; pagina++) {
 }
 if (proximos.length) datos.estrenos = proximos;
 
+// 5. Dónde se puede ver cada serie en Chile (datos de JustWatch entregados por TMDB). Se revisan todas a diario.
+const PLATAFORMAS = [[/netflix/i, 'netflix', 'Netflix'], [/disney/i, 'disney-plus', 'Disney+'], [/amazon|prime video/i, 'prime-video', 'Prime Video'],
+  [/viki/i, 'viki', 'Viki'], [/^(hbo )?max\b/i, 'max', 'HBO Max'], [/apple tv/i, 'apple-tv', 'Apple TV+'], [/paramount/i, 'paramount-plus', 'Paramount+'],
+  [/crunchyroll/i, 'crunchyroll', 'Crunchyroll']];
+let conPlataforma = 0;
+for (const s of datos.series) {
+  if (!s.tmdb) continue;
+  let r;
+  try { r = await tmdb(`/tv/${s.tmdb}/watch/providers`); } catch (e) { console.log('Sin plataformas:', s.titulo, e.message); continue; }
+  const cl = r?.results?.CL;
+  const halladas = new Map();
+  for (const p of [...(cl?.flatrate || []), ...(cl?.free || []), ...(cl?.ads || [])]) {
+    // Los "canales" dentro de otra plataforma se pagan aparte; no se cuentan.
+    if (/channel/i.test(p.provider_name)) continue;
+    const conocida = PLATAFORMAS.find(([patron]) => patron.test(p.provider_name));
+    if (conocida && !halladas.has(conocida[1])) halladas.set(conocida[1], { id: conocida[1], nombre: conocida[2], logo: p.logo_path });
+  }
+  s.plataformas = [...halladas.values()];
+  s.dondeVer = halladas.size ? cl.link : null;
+  if (halladas.size) conPlataforma++;
+}
+console.log('Series con plataforma en Chile:', conPlataforma);
+
 // Índice para el sitemap: episodios con sinopsis de cada serie.
 const indice = {};
 for (const s of datos.series) {
