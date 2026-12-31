@@ -146,24 +146,37 @@ if (proximos.length) datos.estrenos = proximos;
 const PLATAFORMAS = [[/netflix/i, 'netflix', 'Netflix'], [/disney/i, 'disney-plus', 'Disney+'], [/amazon|prime video/i, 'prime-video', 'Prime Video'],
   [/viki/i, 'viki', 'Viki'], [/^(hbo )?max\b/i, 'max', 'HBO Max'], [/apple tv/i, 'apple-tv', 'Apple TV+'], [/paramount/i, 'paramount-plus', 'Paramount+'],
   [/crunchyroll/i, 'crunchyroll', 'Crunchyroll']];
+// Países de habla hispana y Estados Unidos. Una sola consulta por serie trae todos.
+const PAISES = ['CL', 'MX', 'PE', 'AR', 'CO', 'ES', 'US', 'BO', 'CR', 'DO', 'EC', 'GT', 'HN', 'NI', 'PA', 'PY', 'SV', 'UY', 'VE'];
+const servicios = {};
+function elegir(oferta) {
+  const halladas = new Set();
+  for (const p of [...(oferta?.flatrate || []), ...(oferta?.free || []), ...(oferta?.ads || [])]) {
+    // Los "canales" dentro de otra plataforma se pagan aparte; no se cuentan.
+    if (/channel/i.test(p.provider_name)) continue;
+    const conocida = PLATAFORMAS.find(([patron]) => patron.test(p.provider_name));
+    if (!conocida) continue;
+    halladas.add(conocida[1]);
+    servicios[conocida[1]] ||= { nombre: conocida[2], logo: p.logo_path };
+  }
+  return [...halladas];
+}
 let conPlataforma = 0;
 for (const s of datos.series) {
   if (!s.tmdb) continue;
   let r;
   try { r = await tmdb(`/tv/${s.tmdb}/watch/providers`); } catch (e) { console.log('Sin plataformas:', s.titulo, e.message); continue; }
-  const cl = r?.results?.CL;
-  const halladas = new Map();
-  for (const p of [...(cl?.flatrate || []), ...(cl?.free || []), ...(cl?.ads || [])]) {
-    // Los "canales" dentro de otra plataforma se pagan aparte; no se cuentan.
-    if (/channel/i.test(p.provider_name)) continue;
-    const conocida = PLATAFORMAS.find(([patron]) => patron.test(p.provider_name));
-    if (conocida && !halladas.has(conocida[1])) halladas.set(conocida[1], { id: conocida[1], nombre: conocida[2], logo: p.logo_path });
+  s.donde = {};
+  for (const pais of PAISES) {
+    const lista = elegir(r?.results?.[pais]);
+    if (lista.length) s.donde[pais] = lista;
   }
-  s.plataformas = [...halladas.values()];
-  s.dondeVer = halladas.size ? cl.link : null;
-  if (halladas.size) conPlataforma++;
+  s.plataformas = (s.donde.CL || []).map((id) => ({ id, ...servicios[id] }));
+  s.dondeVer = s.plataformas.length ? r.results.CL.link : null;
+  if (Object.keys(s.donde).length) conPlataforma++;
 }
-console.log('Series con plataforma en Chile:', conPlataforma);
+if (Object.keys(servicios).length) datos.servicios = servicios;
+console.log('Series con plataforma:', conPlataforma);
 
 // Índice para el sitemap: episodios con sinopsis de cada serie.
 const indice = {};
