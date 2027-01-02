@@ -216,5 +216,43 @@
     "url": "https://www.themoviedb.org/"
    }
   ]
+ },
+ {
+  "slug": "sbs-kbs-dramas-2027-fechas-y-repartos",
+  "tipo": "noticia",
+  "titulo": "SBS y KBS muestran sus dramas de 2027: Song Joong Ki, Lee Min Ho y Park Shin Hye, entre los nombres",
+  "bajada": "Quince series anunciadas entre las dos cadenas. Estas son las que ya tienen fecha y las que todavía no.",
+  "fecha": "2027-01-02",
+  "cuerpo": "Con las ceremonias de fin de año llegaron también los adelantos de 2027. SBS dio a conocer diez series el 30 de diciembre, y KBS presentó cinco durante sus premios del 31. Algunas ya tienen día de estreno; muchas otras solo tienen una ventana aproximada o ninguna.\n\n## SBS: lo que abre el año\n\nLa primera en salir es Excitatio (각성), que se estrena el 15 de enero y se emitirá viernes y sábados a las 21:50, hora de Corea. Lee Jun Hyuk interpreta a un sacerdote exorcista que intenta salvar a estudiantes atacados por espíritus después de tomar un misterioso estimulante para mejorar sus notas.\n\nPara febrero hay dos títulos. Dash (miércoles y jueves) reúne a Shin Hae Sun, Kim Jun Han y Park Bo Kyung en un misterio romántico sobre una fiscal que investiga a su marido, convertido en sospechoso de asesinato. Full Count (viernes y sábados) pone a Kim Rae Won y Park Hoon en la pelea por el puesto de mánager de un equipo de béisbol profesional.\n\n## SBS: los nombres para más adelante\n\n- Virtual Love (segunda mitad del año, título provisional): Lee Min Ho y Park Gyu Young. Un frío director de una empresa de videojuegos es a la vez un ídolo virtual.\n- Currency Reform (segunda mitad): Heo Nam Jun, Jang Keun Suk y Park Hee Soon, en un drama de venganza en torno a una herencia.\n- The Judge From Hell 2: vuelve Park Shin Hye, y se suma Kim Gun Woo. Sin mes anunciado.\n- Nightmare: Kim Nam Gil y Lee Yoo Mi, con un grupo que atrapa en sus pesadillas a criminales que la ley no alcanza. Sin fecha.\n- Flowers Are Bait: Woo Do Hwan y Chae Soo Bin. Sin fecha.\n- Pyramid: Yoon Kye Sang, Choi Dae Hoon, Kang Han Na y Choo Ja Hyun, en torno a una estafa piramidal. Sin fecha.\n- Mr. Barcode: Kim Mu Yeol, Lee Sun Bin y Heo Sung Tae, con antiguos agentes secretos. Soompi lo ubica en la segunda mitad del año; Star News no indica mes.\n\n## KBS: cinco series y casi todas con fecha\n\n- 18 de enero: la serie diaria Forbidden Woman (금지된 여자), que Soompi y MyDramaList llaman The Uninvited. Oh Yoon Ah interpreta a una mujer que entra a una familia adinerada con una identidad falsa, y Ahn Sol Bin a la hija que perdió y que busca vengarse.\n- 13 de febrero: I Went to School, serie de fin de semana con Lee Jung Eun como una madre que entra tarde a la universidad. La acompañan Choi Soo Young y Lee Sung Jae.\n- 6 de marzo: Love Cloud, con Song Joong Ki como un controlador aéreo que percibe en el clima las emociones de su antiguo amor, y Park Ji Hyun como piloto.\n- 17 de abril: Sleeping Doctor, comedia romántica con Jin Ki Joo y Kim Sung Cheol sobre dos médicos que intentan levantar una clínica psiquiátrica en problemas.\n- 29 de mayo: Nameless Lantern, romance ambientado en la era Joseon, basado en un webtoon, con Chae Jong Hyeop y Won Ji An.\n\n## Qué conviene tener presente\n\nSon anuncios hechos con meses de anticipación, así que las fechas y franjas pueden moverse. Los títulos en inglés también pueden cambiar cuando cada serie llegue a una plataforma, y las fuentes consultadas no precisan dónde se podrán ver en Latinoamérica. Si cambia algo, actualizaremos esta nota.",
+  "fuentes": [
+   {
+    "nombre": "Soompi (SBS)",
+    "url": "https://soompi.com/article/1901521wpp/sbs-unveils-2027-drama-lineup"
+   },
+   {
+    "nombre": "SBS Entertainment News",
+    "url": "https://ent.sbs.co.kr/news/article.do?article_id=E10010327093"
+   },
+   {
+    "nombre": "Star News",
+    "url": "https://www.starnewskorea.com/en/broadcast-drama/2026/12/30/2026123010034632959"
+   },
+   {
+    "nombre": "Soompi (KBS)",
+    "url": "https://www.soompi.com/article/1902064wpp/watch-kbs-unveils-2027-drama-lineup"
+   },
+   {
+    "nombre": "MyDramaList News",
+    "url": "https://news.mydramalist.com/article/song-joong-ki-chae-jong-hyeop-and-more-included-in-kbs-2027-drama-lineup"
+   },
+   {
+    "nombre": "JoyNews24",
+    "url": "https://www.joynews24.com/view/9994292"
+   },
+   {
+    "nombre": "Sports Kyunghyang",
+    "url": "https://sports.khan.co.kr/article/202612312027013/"
+   }
+  ]
  }
 ]
